@@ -8,8 +8,11 @@ public sealed class PurchaseDownloadLinks(IDataProtectionProvider provider)
     private readonly ITimeLimitedDataProtector _protector =
         provider.CreateProtector("DocLicensing.PurchaseDownload.v1").ToTimeLimitedDataProtector();
 
-    public string Issue(int documentId, int purchaseId) =>
-        _protector.Protect(PurchaseKey(documentId, purchaseId), TimeSpan.FromHours(24));
+    public (string Token, DateTimeOffset ExpiresAt) Issue(int documentId, int purchaseId)
+    {
+        var expiresAt = DateTimeOffset.UtcNow.AddHours(24);
+        return (_protector.Protect(PurchaseKey(documentId, purchaseId), expiresAt), expiresAt);
+    }
 
     public bool Permits(int documentId, int purchaseId, string? access)
     {

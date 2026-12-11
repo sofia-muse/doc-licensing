@@ -5,4 +5,7 @@ public record CheckoutResult(
     string PaymentReference,
     decimal AmountPaid,
     string Currency,
-    string DownloadUrl);
+    string DownloadUrl)
+{
+    public DateTimeOffset? DownloadExpiresAt { get; init; }
+}

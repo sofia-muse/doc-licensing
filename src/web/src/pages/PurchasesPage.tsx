@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { downloadUrl } from '../api'
+import { PurchaseDownload } from '../components/PurchaseDownload'
 import { loadPurchases, type PurchaseRecord } from '../purchases'
 
 export function PurchasesPage() {
@@ -28,14 +28,7 @@ export function PurchasesPage() {
           <p className="muted">{t('purchases.ref')}: {p.paymentReference}</p>
           <div className="card-foot">
             <span className="price">{p.amountPaid.toFixed(2)} {p.currency}</span>
-            <a
-              className="download"
-              href={downloadUrl(p.downloadUrl)}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {t('purchases.download')}
-            </a>
+            <PurchaseDownload url={p.downloadUrl} expiresAt={p.downloadExpiresAt} />
           </div>
         </li>
       ))}

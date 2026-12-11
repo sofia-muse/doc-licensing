@@ -37,9 +37,9 @@ public class CheckoutController : ControllerBase
         try
         {
             var result = await _checkout.CheckoutAsync(request, ct);
-            var downloadUrl = QueryHelpers.AddQueryString(
-                result.DownloadUrl, "access", _downloadLinks.Issue(request.DocumentId, result.PurchaseId));
-            return Ok(result with { DownloadUrl = downloadUrl });
+            var grant = _downloadLinks.Issue(request.DocumentId, result.PurchaseId);
+            var downloadUrl = QueryHelpers.AddQueryString(result.DownloadUrl, "access", grant.Token);
+            return Ok(result with { DownloadUrl = downloadUrl, DownloadExpiresAt = grant.ExpiresAt });
         }
         catch (KeyNotFoundException ex)
         {

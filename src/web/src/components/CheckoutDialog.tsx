@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { checkout, downloadUrl, type CheckoutResult, type DocumentDto } from '../api'
+import { checkout, type CheckoutResult, type DocumentDto } from '../api'
+import { PurchaseDownload } from './PurchaseDownload'
 import { useAuth } from '../auth'
 import { savePurchase } from '../purchases'
 
@@ -76,14 +77,7 @@ export function CheckoutDialog({ doc, onClose }: Props) {
         {result ? (
           <div className="success">
             <p>{t('checkout.success')}</p>
-            <a
-              className="download"
-              href={downloadUrl(result.downloadUrl)}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {t('checkout.download')}
-            </a>
+            <PurchaseDownload url={result.downloadUrl} expiresAt={result.downloadExpiresAt} />
             <div className="dialog-actions">
               <button type="button" onClick={onClose}>{t('common.close')}</button>
             </div>

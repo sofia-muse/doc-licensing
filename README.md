@@ -261,7 +261,10 @@ The checklist below records implementation progress. Current local-demo verifica
 
 ## Download access and demo boundaries
 
-Checkout returns a signed link valid for 24 hours. The link grants access to the
+Checkout returns a signed link valid for 24 hours and its expiry as
+downloadExpiresAt. The checkout confirmation and purchase history show this deadline.
+Older purchases and purchases with expired links stay visible without a download action.
+Save the PDF before expiry. The link grants access to the
 specific document and purchase. Treat it like a password: anyone holding the URL
 can download the PDF until it expires. Missing, invalid, expired, or mismatched
 links return 404. Purchase IDs and response fields retain their format. Existing
