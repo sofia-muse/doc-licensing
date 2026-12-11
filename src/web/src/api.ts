@@ -23,6 +23,7 @@ export interface CheckoutResult {
   amountPaid: number
   currency: string
   downloadUrl: string
+  downloadExpiresAt?: string | null
 }
 
 export async function fetchCatalog(lang: string): Promise<DocumentDto[]> {

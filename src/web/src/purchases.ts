@@ -9,6 +9,7 @@ export interface PurchaseRecord {
   amountPaid: number
   currency: string
   downloadUrl: string
+  downloadExpiresAt?: string | null
   buyerName: string
   createdAt: string
 }
@@ -38,6 +39,7 @@ export function savePurchase(
     amountPaid: result.amountPaid,
     currency: result.currency,
     downloadUrl: result.downloadUrl,
+    downloadExpiresAt: result.downloadExpiresAt,
     buyerName,
     createdAt: new Date().toISOString(),
   }

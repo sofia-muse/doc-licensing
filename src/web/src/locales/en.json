@@ -32,8 +32,7 @@
     "buyerEmail": "Email",
     "confirm": "Confirm license",
     "processing": "Processing…",
-    "success": "Licence issued. Download your watermarked PDF below.",
-    "download": "Download PDF",
+    "success": "Licence issued.",
     "signInFirst": "Please sign in first to license documents."
   },
   "common": {
@@ -44,7 +43,10 @@
     "empty": "You have not licensed any documents yet.",
     "licensedTo": "Licensed to",
     "ref": "Reference",
-    "download": "Download PDF"
+    "download": "Download PDF",
+    "downloadUntil": "Available until {{date}}. Save a copy before the link expires.",
+    "downloadExpired": "The download link has expired. The purchase remains in your history.",
+    "downloadUnavailable": "This purchase has no supported download link. The purchase remains in your history."
   },
   "login": {
     "title": "Sign in",
