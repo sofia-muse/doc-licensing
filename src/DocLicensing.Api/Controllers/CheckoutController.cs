@@ -3,6 +3,7 @@ using DocLicensing.Core.Dtos;
 using FluentValidation;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.WebUtilities;
 
 namespace DocLicensing.Api.Controllers;
 
@@ -13,11 +14,16 @@ public class CheckoutController : ControllerBase
 {
     private readonly ICheckoutService _checkout;
     private readonly IValidator<CheckoutRequest> _validator;
+    private readonly PurchaseDownloadLinks _downloadLinks;
 
-    public CheckoutController(ICheckoutService checkout, IValidator<CheckoutRequest> validator)
+    public CheckoutController(
+        ICheckoutService checkout,
+        IValidator<CheckoutRequest> validator,
+        PurchaseDownloadLinks downloadLinks)
     {
         _checkout = checkout;
         _validator = validator;
+        _downloadLinks = downloadLinks;
     }
 
     /// <summary>Purchase a licence for a document. Requires a bearer token (see /api/auth/token).</summary>
@@ -31,7 +37,9 @@ public class CheckoutController : ControllerBase
         try
         {
             var result = await _checkout.CheckoutAsync(request, ct);
-            return Ok(result);
+            var downloadUrl = QueryHelpers.AddQueryString(
+                result.DownloadUrl, "access", _downloadLinks.Issue(request.DocumentId, result.PurchaseId));
+            return Ok(result with { DownloadUrl = downloadUrl });
         }
         catch (KeyNotFoundException ex)
         {

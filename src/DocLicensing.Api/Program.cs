@@ -1,4 +1,6 @@
 using System.Text;
+using DocLicensing.Api;
+using Microsoft.AspNetCore.DataProtection;
 using DocLicensing.Infrastructure;
 using DocLicensing.Infrastructure.Data;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -12,6 +14,8 @@ var builder = WebApplication.CreateBuilder(args);
 QuestPDF.Settings.License = LicenseType.Community;
 
 builder.Services.AddControllers();
+builder.Services.AddDataProtection();
+builder.Services.AddSingleton<PurchaseDownloadLinks>();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 

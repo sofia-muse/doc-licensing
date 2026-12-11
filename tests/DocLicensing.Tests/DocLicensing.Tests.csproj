@@ -17,6 +17,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\src\DocLicensing.Api\DocLicensing.Api.csproj" />
     <ProjectReference Include="..\..\src\DocLicensing.Core\DocLicensing.Core.csproj" />
   </ItemGroup>
 

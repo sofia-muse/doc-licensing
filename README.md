@@ -85,7 +85,7 @@ sequenceDiagram
     CS->>Mail: SendReceiptAsync
     CS-->>Co: CheckoutResult (downloadUrl)
     Co-->>SPA: CheckoutResult
-    SPA->>Doc: GET /api/documents/{id}/download?purchase=…
+    SPA->>Doc: GET /api/documents/{id}/download?purchase=…&access=…
     Doc->>Repo: GetPurchaseAsync + GetByIdAsync
     Doc->>PDF: GenerateLicensedPdf(doc, buyerName)
     PDF-->>Doc: bytes
@@ -139,7 +139,7 @@ Try the flow in Swagger:
 3. `POST /api/auth/token` with `{ "username": "sofia" }` — copy the `access_token`, click
    **Authorize** in Swagger, paste `Bearer <token>`.
 4. `POST /api/checkout` with `{ "documentId": 1, "buyerName": "Sofia", "buyerEmail": "s@example.com" }`.
-5. Open the returned `downloadUrl` — `GET /api/documents/1/download?purchase=…` — to get the
+5. Open the returned `downloadUrl` — `GET /api/documents/1/download?purchase=…&access=…` — to get the
    watermarked PDF.
 
 ### Migrations
@@ -258,3 +258,17 @@ The checklist below records implementation progress. Current local-demo verifica
   replace it for any real deployment.
 - The `Stripe`/`SendGrid` classes are intentionally **stubs** marked with `TODO` — the seams are in
   place; Day 3 fills them in.
+
+## Download access and demo boundaries
+
+Checkout returns a signed link valid for 24 hours. The link grants access to the
+specific document and purchase. Treat it like a password: anyone holding the URL
+can download the PDF until it expires. Missing, invalid, expired, or mismatched
+links return 404. Purchase IDs and response fields retain their format. Existing
+ID-only URLs need a separate authorized reissue flow before a production migration.
+
+Use synthetic buyer details. The demo token endpoint accepts an arbitrary username,
+so it does not verify a buyer's identity. Before using real accounts, payments or
+personal data, replace demo authentication, add purchaser-owned link reissue, and
+configure a persisted, shared ASP.NET Core Data Protection key ring if deploying
+multiple instances. Exclude the access query parameter from infrastructure logs.
